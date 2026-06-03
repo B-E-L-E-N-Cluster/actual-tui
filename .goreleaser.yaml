@@ -1,0 +1,32 @@
+# GoReleaser config — builds cross-platform binaries and publishes a GitHub Release.
+# Triggered by the release workflow on tags matching v* (see .github/workflows/release.yml).
+# Local dry run:  goreleaser release --snapshot --clean
+version: 2
+
+project_name: actual-tui
+
+builds:
+  - main: ./cmd/actual-tui
+    binary: actual-tui
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - name_template: "actual-tui_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  github:
+    owner: B-E-L-E-N-Cluster
+    name: actual-tui

@@ -1,0 +1,17 @@
+# Go build output
+/actual
+/actual-tui
+/dist/
+*.test
+*.out
+
+# Local config / secrets (never commit tokens)
+token.txt
+*.token
+
+# Editor/OS
+.DS_Store
+
+# Agent worktrees / local Claude state
+.claude/
+node_modules/
